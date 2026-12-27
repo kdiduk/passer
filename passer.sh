@@ -28,7 +28,25 @@ main()
         return 1
     fi
 
-    echo "Retrieving $1"
+    echo "Checking if host ${hostname} is available"
+    ping -c 2 -q -w 2 "${hostname}" > /dev/null 2>&1; ping_status=$?
+    if [ ${ping_status} -ne 0 ]; then
+        echo "Host ${hostname} is not available: ping command failed" >&2
+        return 1
+    fi
+    
+    echo "Host ${hostname} is available."
+    
+    url_robots="${scheme}://${hostname}/robots.txt" 
+    echo "Retrieving robots.txt file from ${url_robots}"
+    curl -O "${url_robots}" > /dev/null 2>&1; curl_status=$?
+    if [ ${curl_status} -ne 0 ]; then
+        echo "Failed to download robots.txt file: url ${robots_txt} is not available"
+        return 1
+    fi
+    
+    echo "robots.txt has been successfully downloaded"
+
     return 0
 }
 
