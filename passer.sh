@@ -22,8 +22,8 @@ main()
     fi
 
     url_full="$1"
-    parse_url; parse_staus=$?
-    if [ ${parse_staus} -ne 0 ]; then
+    parse_url; parse_status=$?
+    if [ ${parse_status} -ne 0 ]; then
         echo "Failed to parse url: ${url_full}"
         return 1
     fi
