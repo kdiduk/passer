@@ -14,7 +14,7 @@ main()
         echo "    $0 https://example.com"
         return 1
     fi
-    
+
     curl --version > /dev/null 2>&1; curl_status=$?
     if [ ${curl_status} -ne 0 ]; then
         echo "Error: curl is not available on this system"
@@ -34,17 +34,17 @@ main()
         echo "Host ${hostname} is not available: ping command failed" >&2
         return 1
     fi
-    
+
     echo "Host ${hostname} is available."
-    
-    url_robots="${scheme}://${hostname}/robots.txt" 
+
+    url_robots="${scheme}://${hostname}/robots.txt"
     echo "Retrieving robots.txt file from ${url_robots}"
     curl -O "${url_robots}" > /dev/null 2>&1; curl_status=$?
     if [ ${curl_status} -ne 0 ]; then
         echo "Failed to download robots.txt file: url ${url_robots} is not available"
         return 1
     fi
-    
+
     echo "robots.txt has been successfully downloaded"
 
     return 0
@@ -58,12 +58,12 @@ parse_url()
         echo "Unsupported protocol: ${scheme}"
         return 1
     fi
-    
+
     echo "URL sheme: ${scheme}"
 
     url_without_scheme="${url_full#*//}"
     echo "URL without scheme: ${url_without_scheme}"
-    
+
     hostname="${url_without_scheme%%/*}"
     echo "Hostname: ${hostname}"
 
