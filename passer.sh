@@ -41,7 +41,7 @@ main()
     echo "Retrieving robots.txt file from ${url_robots}"
     curl -O "${url_robots}" > /dev/null 2>&1; curl_status=$?
     if [ ${curl_status} -ne 0 ]; then
-        echo "Failed to download robots.txt file: url ${robots_txt} is not available"
+        echo "Failed to download robots.txt file: url ${url_robots} is not available"
         return 1
     fi
     
